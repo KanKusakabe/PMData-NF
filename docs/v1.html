@@ -1,0 +1,46 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V1 いつもと違う一日 → ウェルビーイング · PMData-NF</title>
+<style>
+:root{--acc:#c2410c;--acc2:#d97757;--ink:#222;--mut:#666;--bg:#faf8f5}
+*{box-sizing:border-box}
+body{font:16px/1.75 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);
+ max-width:960px;margin:0 auto;padding:2rem 1rem}
+a{color:var(--acc)}
+h1{line-height:1.35;margin:.2rem 0}
+.sub{color:var(--mut)}
+.crumb{font-size:.9rem;margin-bottom:1rem}
+.kpis{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0}
+.kpi{background:#f5f3f0;border-radius:12px;padding:.7rem 1rem;min-width:120px}
+.kpi b{display:block;font-size:1.5rem;color:var(--acc)}
+.kpi span{font-size:.8rem;color:var(--mut)}
+section{margin:2rem 0}
+h2{border-left:5px solid var(--acc2);padding-left:.6rem;font-size:1.25rem}
+figure{margin:1.4rem 0}
+img{width:100%;border:1px solid #e5e5e5;border-radius:10px;background:#fff}
+figcaption{color:#555;margin-top:.4rem;font-size:.92rem}
+.interp{background:var(--bg);border-left:3px solid var(--acc2);padding:.8rem 1rem;border-radius:0 8px 8px 0}
+code{background:#f0eee9;padding:.1rem .35rem;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #e5e5e5;padding:.4rem .6rem;text-align:left;font-size:.94rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:1.5rem}
+.card{border:1px solid #e5e5e5;border-radius:12px;padding:1rem;text-decoration:none;color:inherit;display:block}
+.card:hover{border-color:var(--acc2)}
+.card h3{margin:.1rem 0 .3rem}
+.badge{display:inline-block;font-size:.72rem;padding:.1rem .5rem;border-radius:999px;background:#eee;color:#555}
+.badge.done{background:#e7f3e7;color:#256b25}
+.badge.hold{background:#fdeecd;color:#8a5a00}
+</style></head><body>
+<div class="crumb"><a href="index.html">&larr; PMData-NF トップ</a></div>
+<h1>V1 いつもと違う一日 → ウェルビーイング</h1>
+<p class="sub">p(その日の生活 | 人, 曜日)。尤度が低い日ほど本当にストレス/疲労が高いかを日次日誌で検証。</p>
+<div class="kpis"><div class="kpi"><b>4.068</b><span>個人化NLL</span></div><div class="kpi"><b>5.78</b><span>母集団NLL</span></div><div class="kpi"><b>1.712</b><span>個人化ゲイン</span></div><div class="kpi"><b>-0.094</b><span>corr(驚き,ストレス)</span></div></div>
+<section><h2>1. このデータは何か</h2>PMData（16人・約5ヶ月・Fitbit＋日次ウェルネス日誌）。日次特徴＝<b>log歩数・安静時心拍・睡眠時間・睡眠効率・高強度活動分・座位時間</b>。検証用ラベル＝日誌の<b>ストレス/疲労/気分/準備度</b>(1–5)。</section>
+<section><h2>2. 何を・どう学習したか</h2>条件付き NSF <code>p(その日の6特徴 | 人, 曜日)</code> を学習。<b>SURPRISE=−log p</b>＝『その人のいつもの曜日らしさから、その日がどれだけ外れているか』。その日次サプライズと、同じ日の自己申告ウェルネスの相関を見る。</section>
+<section><h2>3. 結果</h2>個人化 NLL 4.07（母集団 5.78）で<b>個人化ゲイン 1.71 nats</b>＝『いつもの生活』は明確に個人依存。一方、日次サプライズと自己申告ストレスの相関は <b>Spearman -0.09 と弱く、この14人・約5ヶ月では『低尤度な日＝不調』は支持しきれなかった</b>（正直な結果）。個人化の効果は明確、ウェルビーイングへの橋渡しは今回のコホートでは弱い。
+<figure><img src="figures/v1_wellbeing.png" alt="左:日次サプライズ vs 自己申告ストレス。右:各ウェルネス指標との相関。"><figcaption>左:日次サプライズ vs 自己申告ストレス。右:各ウェルネス指標との相関。</figcaption></figure></section>
+<section><h2>4. 図の見方</h2><b>左散布</b>：右にいくほどストレス高。点が右上がりなら『驚きの日＝ストレス高』。<br><b>右棒</b>：正(橙)＝驚きの日ほどその指標が高い。ストレス/疲労は正、気分/準備度は負が期待通り（＝驚きの日は気分が下がる）。</section>
+<section><h2>5. 解釈と意味・使い道</h2><div class="interp"><b>示すこと</b>：『いつもの生活』は強く個人依存（個人化ゲインが明確）。ただし日次サプライズと自己申告ウェルビーイングの結びつきは、この小コホートでは弱く未確定＝『低尤度＝不調』は魅力的だが、要より大規模データでの検証。<br><b>なぜNFか</b>：多変量・個人別の結合密度で『その人のいつも』を捉えられる（単変量zスコアや母集団平均では個人差を取りこぼす）。<br><b>使い道</b>：ラベル不要の<b>不調の早期サイン</b>、セルフモニタリング、『今日はいつもと違うので休もう』ナッジ。<br><b>正直な限界</b>：16人・相関は弱め。ストレスの原因は生活外にも多く、サプライズ=不調は必要条件でなく手がかり。</div></section>
+<p class="sub" style="margin-top:2rem">条件付き Normalizing Flow（zuko NSF）で自動生成。
+NF×生活データ探索シリーズの一部。</p>
+</body></html>

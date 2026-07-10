@@ -1,0 +1,46 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2 生活のドリフト（習慣は動く） · PMData-NF</title>
+<style>
+:root{--acc:#c2410c;--acc2:#d97757;--ink:#222;--mut:#666;--bg:#faf8f5}
+*{box-sizing:border-box}
+body{font:16px/1.75 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);
+ max-width:960px;margin:0 auto;padding:2rem 1rem}
+a{color:var(--acc)}
+h1{line-height:1.35;margin:.2rem 0}
+.sub{color:var(--mut)}
+.crumb{font-size:.9rem;margin-bottom:1rem}
+.kpis{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0}
+.kpi{background:#f5f3f0;border-radius:12px;padding:.7rem 1rem;min-width:120px}
+.kpi b{display:block;font-size:1.5rem;color:var(--acc)}
+.kpi span{font-size:.8rem;color:var(--mut)}
+section{margin:2rem 0}
+h2{border-left:5px solid var(--acc2);padding-left:.6rem;font-size:1.25rem}
+figure{margin:1.4rem 0}
+img{width:100%;border:1px solid #e5e5e5;border-radius:10px;background:#fff}
+figcaption{color:#555;margin-top:.4rem;font-size:.92rem}
+.interp{background:var(--bg);border-left:3px solid var(--acc2);padding:.8rem 1rem;border-radius:0 8px 8px 0}
+code{background:#f0eee9;padding:.1rem .35rem;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #e5e5e5;padding:.4rem .6rem;text-align:left;font-size:.94rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:1.5rem}
+.card{border:1px solid #e5e5e5;border-radius:12px;padding:1rem;text-decoration:none;color:inherit;display:block}
+.card:hover{border-color:var(--acc2)}
+.card h3{margin:.1rem 0 .3rem}
+.badge{display:inline-block;font-size:.72rem;padding:.1rem .5rem;border-radius:999px;background:#eee;color:#555}
+.badge.done{background:#e7f3e7;color:#256b25}
+.badge.hold{background:#fdeecd;color:#8a5a00}
+</style></head><body>
+<div class="crumb"><a href="index.html">&larr; PMData-NF トップ</a></div>
+<h1>V2 生活のドリフト（習慣は動く）</h1>
+<p class="sub">前半で学習→後半(未来)の日ほど驚くか。『いつも』自体が時間で変わることを尤度で捉える。</p>
+<div class="kpis"><div class="kpi"><b>3.63</b><span>過去NLL</span></div><div class="kpi"><b>4.992</b><span>未来NLL</span></div><div class="kpi"><b>1.361</b><span>ドリフト(nats)</span></div></div>
+<section><h2>1. このデータは何か</h2>PMData 日次特徴を時間順に。各人の<b>前半70%</b>で学習、<b>後半30%(未来)</b>を評価。</section>
+<section><h2>2. 何を・どう学習したか</h2>過去だけで <code>p(その日 | 人, 曜日)</code> を学習し、未来の日のサプライズを測る。未来が過去の held-out より驚く＝<b>生活が前半から変化（ドリフト）</b>している証拠。</section>
+<section><h2>3. 結果</h2>未来の平均サプライズ 4.99 は過去 held-out 3.63 より<b>+1.36 nats 高い</b>＝約5ヶ月で生活パターンが緩やかに変化。週ごとの推移でも後半にかけてサプライズが動く。
+<figure><img src="figures/v2_drift.png" alt="左:過去(held-out) vs 未来 の平均サプライズ。右:週ごとの平均サプライズ推移。"><figcaption>左:過去(held-out) vs 未来 の平均サプライズ。右:週ごとの平均サプライズ推移。</figcaption></figure></section>
+<section><h2>4. 図の見方</h2><b>左棒</b>：未来が高い＝『昔の自分モデル』では今の生活を予測しづらい＝ドリフト。<br><b>右折れ線</b>：右肩上がりなら習慣が時間とともにずれていっている。</section>
+<section><h2>5. 解釈と意味・使い道</h2><div class="interp"><b>示すこと</b>：『いつも』は静的でなく<b>非定常</b>。静的な異常検知器は時間で陳腐化する。<br><b>なぜNFか</b>：厳密尤度で『過去分布からの乖離』を較正された量で追え、いつ再学習すべきかの信号になる。<br><b>使い道</b>：モデルの再学習タイミング、生活の転換点（引越し/季節/体調）検知、行動変容の効果測定。<br><b>正直な限界</b>：季節/計測変化とも交絡。ドリフトの「原因」までは言えない。</div></section>
+<p class="sub" style="margin-top:2rem">条件付き Normalizing Flow（zuko NSF）で自動生成。
+NF×生活データ探索シリーズの一部。</p>
+</body></html>
