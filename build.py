@@ -42,6 +42,27 @@ os.makedirs(FIG, exist_ok=True)
 FEATS = ["lsteps", "rhr", "sleep_h", "sleep_eff", "very", "sed"]
 FEAT_JA = ["log歩数", "安静時心拍", "睡眠時間", "睡眠効率", "高強度活動分", "座位時間"]
 
+REPO_TITLE = "PMData-NF"
+REPO_DESC = ("実生活の生活ログ（PMData — 16人・約5ヶ月・Fitbit＋日次ウェルネス日誌）を"
+             "条件付き Normalizing Flow で学習。『いつもと違う日→不調』『規則性』『典型日の生成』"
+             "『生活のドリフト』『個人性』を確率で扱う。")
+RAW_INTRO = (
+    "<b>生データ</b>＝PMData の参加者フォルダ（<code>p01…p16</code>）。<code>fitbit/</code> に"
+    "心拍（<b>秒単位</b>JSON）・歩数（<b>分単位</b>）・睡眠レコード・安静時心拍（日次）・活動量（日次）…、"
+    "<code>pmsys/wellness.csv</code> に<b>日次の自己申告</b>（疲労/気分/準備度/睡眠質/ストレス 1–5）。"
+    "<b>16人・約5ヶ月</b>。<br>"
+    "<b>使ったのは</b>、これを<b>1日1行</b>に集約した6特徴"
+    "（log歩数・安静時心拍・睡眠時間・睡眠効率・高強度活動分・座位時間）＋ wellness を検証ラベルに。"
+    "<b>14人・1,556日</b>。<br>"
+    "<b>1レコードの実例</b>：ある日 歩数8,200・安静時心拍65・睡眠6.4h・効率91%…、"
+    "その日の自己申告 ストレス=3。")
+OUTLOOK = (
+    "<p>本実装は「<b>日次6特徴 ＋ 人 ＋ 曜日</b>」。列がこう増えると広がる：</p><ul>"
+    "<li><b>＋GPS/カレンダー/スマホ使用</b> → 何が『いつもと違う日』を作ったか（原因の手がかり）。</li>"
+    "<li><b>＋より大規模なコホート</b> → V1のストレス相関を統計的に検証（14人では弱かった）。</li>"
+    "<li><b>＋分単位のまま（日次集約しない）</b> → 日内の異常な時間帯の検知（V1b）。</li>"
+    "<li><b>＋食事/カフェイン/服薬ログ</b> → 睡眠・心拍への影響の What-if。</li></ul>")
+
 
 def _jload(pdir, name):
     p = os.path.join(pdir, "fitbit", name)
@@ -446,11 +467,7 @@ def main():
     # order pages V1,V2,V8,V4,V5
     order = {"v1": 0, "v2": 1, "v8": 2, "v4": 3, "v5": 4}
     VARIATIONS.sort(key=lambda v: order.get(v["id"], 9))
-    pages.write_all(DOCS, "PMData-NF",
-                    "実生活の生活ログ（PMData — 16人・約5ヶ月・Fitbit＋日次ウェルネス日誌）を"
-                    "条件付き Normalizing Flow で学習。『いつもと違う日→不調』『規則性』『典型日の生成』"
-                    "『生活のドリフト』『個人性』を確率で扱う。",
-                    VARIATIONS)
+    pages.write_all(DOCS, REPO_TITLE, REPO_DESC, VARIATIONS, RAW_INTRO, OUTLOOK)
     print("wrote pages", [v["id"] for v in VARIATIONS])
 
 
