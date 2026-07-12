@@ -34,13 +34,13 @@ th,td{border:1px solid #e5e5e5;padding:.4rem .6rem;text-align:left;font-size:.94
 <div class="crumb"><a href="index.html">&larr; PMData-NF トップ</a></div>
 <h1>V5 個人性の地図</h1>
 <p class="sub">人埋め込みで生活パターンを地図化＋個人化ゲイン。人によって「普通」がどれだけ違うか。</p>
-<div class="kpis"><div class="kpi"><b>1.712</b><span>個人化ゲイン(nats)</span></div><div class="kpi"><b>14</b><span>人数</span></div></div>
+<div class="kpis"><div class="kpi"><b>1.712</b><span>個人化ゲイン(nats)＝母集団−個人化NLL。大きいほど『普通』が個人で違う</span></div><div class="kpi"><b>14</b><span>解析人数（取得は16人）</span></div></div>
 <section><h2>1. このデータは何か</h2>V1と同じ PMData 日次特徴。</section>
 <section><h2>2. 何を・どう学習したか</h2>V1の個人化モデルの<b>人埋め込み</b>を PCA で2次元化。各人の平均歩数で色分け。個人化 vs 母集団の held-out NLL 差＝個人化ゲイン。</section>
 <section><h2>3. 結果</h2>人によって日々の生活分布は異なり、個人化で 1.71 nats 改善。埋め込み地図では活動的な人/座りがちな人がグラデーションに並ぶ。
-<figure><img src="figures/v5_map.png" alt="左:16人の生活埋め込み(色=活動量)。右:個人化 vs 母集団NLL。"><figcaption>左:16人の生活埋め込み(色=活動量)。右:個人化 vs 母集団NLL。</figcaption></figure></section>
+<figure><img src="figures/v5_map.png" alt="左:解析14人の生活埋め込み(色=活動量)。右:個人化 vs 母集団NLL。"><figcaption>左:解析14人の生活埋め込み(色=活動量)。右:個人化 vs 母集団NLL。</figcaption></figure></section>
 <section><h2>4. 図の見方</h2><b>地図</b>：近い人＝生活パターンが似る。色＝活動的さ。<br><b>棒</b>：個人化が低い＝『万人共通のいつも』では取りこぼす個人差を埋めている。</section>
-<section><h2>5. 解釈と意味・使い道</h2><div class="interp"><b>示すこと/使い道</b>：生活の「型」を教師なしで配置でき、新規ユーザに似た型の初期設定を当てるパーソナライズや集団分析に使える。<br><b>正直な限界</b>：16人と少数なので地図は粗い。</div></section>
+<section><h2>5. 解釈と意味・使い道</h2><div class="interp"><b>示すこと/使い道</b>：生活の「型」を教師なしで配置でき、新規ユーザに似た型の初期設定を当てるパーソナライズや集団分析に使える。<br><b>正直な限界</b>：解析14人と少数なので地図は粗い。</div></section>
 <p class="sub" style="margin-top:2rem">条件付き Normalizing Flow（zuko NSF）で自動生成。
 NF×生活データ探索シリーズの一部。</p>
 </body></html>

@@ -34,7 +34,7 @@ th,td{border:1px solid #e5e5e5;padding:.4rem .6rem;text-align:left;font-size:.94
 <div class="crumb"><a href="index.html">&larr; PMData-NF トップ</a></div>
 <h1>V8 睡眠リズムの規則性</h1>
 <p class="sub">p(就寝時刻, 睡眠時間 | 人) の「広がり」を規則性指数に。密度の分散そのものを使う珍しい切り口。</p>
-<div class="kpis"><div class="kpi"><b>p01 (0.76h)</b><span>最も規則的</span></div><div class="kpi"><b>p14 (3.22h)</b><span>最も不規則</span></div><div class="kpi"><b>14</b><span>人数</span></div></div>
+<div class="kpis"><div class="kpi"><b>p01 (0.76h)</b><span>最も規則的（就寝時刻の標準偏差=時間。小さいほど規則的）</span></div><div class="kpi"><b>p14 (3.22h)</b><span>最も不規則（就寝時刻の標準偏差=時間。大きいほど不規則）</span></div><div class="kpi"><b>14</b><span>解析人数（取得は16人）</span></div></div>
 <section><h2>1. このデータは何か</h2>PMData の睡眠記録（就寝時刻・睡眠時間）を人ごとに。</section>
 <section><h2>2. 何を・どう学習したか</h2>条件付き NSF <code>p(就寝時刻, 睡眠時間 | 人)</code> を学習し、人ごとにサンプルして<b>就寝時刻のばらつき</b>（密度の広がり）を規則性指数とする。異常検知でも予測でもなく、<b>密度の「形」（分散）</b>を使う。</section>
 <section><h2>3. 結果</h2>人によって就寝時刻の規則性は大きく異なる。最も規則的な人はほぼ毎日同時刻、不規則な人は数時間の幅で就寝している（分布の広さの差）。

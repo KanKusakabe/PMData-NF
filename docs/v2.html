@@ -34,7 +34,7 @@ th,td{border:1px solid #e5e5e5;padding:.4rem .6rem;text-align:left;font-size:.94
 <div class="crumb"><a href="index.html">&larr; PMData-NF トップ</a></div>
 <h1>V2 生活のドリフト（習慣は動く）</h1>
 <p class="sub">前半で学習→後半(未来)の日ほど驚くか。『いつも』自体が時間で変わることを尤度で捉える。</p>
-<div class="kpis"><div class="kpi"><b>3.63</b><span>過去NLL</span></div><div class="kpi"><b>4.992</b><span>未来NLL</span></div><div class="kpi"><b>1.361</b><span>ドリフト(nats)</span></div></div>
+<div class="kpis"><div class="kpi"><b>3.63</b><span>過去NLL（held-out, nats。低いほど当てはまり良い）</span></div><div class="kpi"><b>4.992</b><span>未来NLL（nats。過去より高い＝未来ほど当てはまりが落ちる）</span></div><div class="kpi"><b>1.361</b><span>ドリフト(nats)＝未来−過去。大きいほど生活の変化大（悪化でなく変化）</span></div></div>
 <section><h2>1. このデータは何か</h2>PMData 日次特徴を時間順に。各人の<b>前半70%</b>で学習、<b>後半30%(未来)</b>を評価。</section>
 <section><h2>2. 何を・どう学習したか</h2>過去だけで <code>p(その日 | 人, 曜日)</code> を学習し、未来の日のサプライズを測る。未来が過去の held-out より驚く＝<b>生活が前半から変化（ドリフト）</b>している証拠。</section>
 <section><h2>3. 結果</h2>未来の平均サプライズ 4.99 は過去 held-out 3.63 より<b>+1.36 nats 高い</b>＝約5ヶ月で生活パターンが緩やかに変化。週ごとの推移でも後半にかけてサプライズが動く。
